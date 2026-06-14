@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food & Wine Editorial — Personal Site</title>
+  <!-- Google Fonts for Typography Mapping -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ─── Design Tokens ─────────────────────────────────────────── */
+    :root {
+      --color-primary:    #000000;
+      --color-secondary:  #FFFFFF;
+      --color-tertiary:   #E5E7EB;
+      --color-neutral:    #F5F5F5;
+      --color-surface:    #FFFFFF;
+      --color-on-surface: #000000;
+      --color-primary-90: #1A1A1A;
+      --color-primary-70: #4D4D4D;
+      --color-primary-40: #999999;
+
+      --spacing-xs: 6px;
+      --spacing-sm: 14px;
+      --spacing-md: 24px;
+      --spacing-lg: 64px;
+      --spacing-xl: 182px;
+
+      --rounded-none: 0px;
+      --rounded-sm:   4px;
+      --rounded-md:   6px;
+      --rounded-lg:   8px;
+      --rounded-xl:   12px;
+      --rounded-full: 9999px;
+    }
+
+    /* ─── Reset ─────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--color-secondary);
+      color: var(--color-primary);
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── Typography ─────────────────────────────────────────────── */
+    .headline-display { font-family: 'Open Sans', sans-serif; font-size: 32px; font-weight: 700; line-height: 38px; }
+    .headline-lg      { font-family: 'Montserrat', sans-serif; font-size: 27px; font-weight: 700; line-height: 32px; letter-spacing: 0.2em; text-transform: uppercase; }
+    .headline-md      { font-family: 'Montserrat', sans-serif; font-size: 23px; font-weight: 700; line-height: 28px; letter-spacing: 0.2em; text-transform: uppercase; }
+    .headline-sm      { font-family: 'Open Sans', sans-serif; font-size: 19px; font-weight: 600; line-height: 23px; }
+    .body-lg          { font-size: 18px; font-weight: 600; line-height: 32px; }
+    .body-md          { font-size: 16px; font-weight: 600; line-height: 32px; }
+    .body-sm          { font-size: 14px; font-weight: 500; line-height: 24px; }
+    .label-lg         { font-family: 'Open Sans', sans-serif; font-size: 16px; font-weight: 800; line-height: 20px; letter-spacing: 0.08em; text-transform: uppercase; }
+    .label-md         { font-family: 'Open Sans', sans-serif; font-size: 14px; font-weight: 700; line-height: 18px; letter-spacing: 0.08em; text-transform: uppercase; }
+    .label-sm         { font-family: 'Open Sans', sans-serif; font-size: 12px; font-weight: 700; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; }
+    .caption          { font-size: 12px; font-weight: 600; line-height: 16px; }
+
+    /* ─── Container ──────────────────────────────────────────────── */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-left: var(--spacing-md);
+      padding-right: var(--spacing-md);
+    }
+
+    /* ─── Scroll Reveal ──────────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.10s; }
+    .reveal-delay-2 { transition-delay: 0.22s; }
+    .reveal-delay-3 { transition-delay: 0.34s; }
+    .reveal-delay-4 { transition-delay: 0.46s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* ─── Navigation ─────────────────────────────────────────────── */
+    .nav-bar {
+      background-color: var(--color-surface);
+      border-bottom: 1px solid var(--color-tertiary);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      animation: navFadeIn 0.6s ease both;
+    }
+    @keyframes navFadeIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 80px;
+    }
+
+    .nav-logo { text-decoration: none; color: var(--color-primary); }
+
+    .nav-links { display: flex; list-style-type: none; gap: var(--spacing-md); }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--color-primary);
+      position: relative;
+      transition: opacity 0.2s ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: var(--color-primary);
+      transition: width 0.25s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+    .nav-link:hover { opacity: 1; }
+
+    /* ─── Hero ───────────────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      background-color: var(--color-neutral);
+      min-height: 660px;
+      display: flex;
+      align-items: center;
+      margin-bottom: var(--spacing-lg);
+      overflow: hidden;
+    }
+
+    .hero-image-container {
+      position: absolute;
+      top: 0; right: 0;
+      width: 60%; height: 100%;
+      overflow: hidden;
+    }
+
+    .hero-image {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transform-origin: center center;
+      animation: kenBurns 18s ease-in-out infinite alternate;
+    }
+    @keyframes kenBurns {
+      from { transform: scale(1.00) translate(0%, 0%); }
+      to   { transform: scale(1.06) translate(-2%, 1%); }
+    }
+
+    .hero-image-container::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 40%; height: 100%;
+      background: linear-gradient(to right, var(--color-neutral) 0%, transparent 100%);
+      z-index: 1;
+    }
+
+    .hero-card {
+      position: relative;
+      z-index: 10;
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-tertiary);
+      border-radius: var(--rounded-xl);
+      padding: 52px 48px;
+      max-width: 500px;
+      margin-left: 8%;
+      animation: heroCardIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+    }
+    @keyframes heroCardIn {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      color: var(--color-primary-40);
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 28px; height: 1px;
+      background: var(--color-primary-40);
+      flex-shrink: 0;
+    }
+
+    .hero-title { margin-bottom: var(--spacing-sm); }
+    .hero-desc  { color: var(--color-primary-70); margin-bottom: var(--spacing-md); }
+
+    /* ─── Editor Section ─────────────────────────────────────────── */
+    .editor-section { margin-bottom: var(--spacing-lg); }
+
+    .editor-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: var(--spacing-lg);
+      align-items: center;
+    }
+
+    .editor-photo-container {
+      position: relative;
+      width: 100%;
+      max-width: 440px; /* Restricts layout box width to balance dynamic height */
+      margin: 0 auto;
+    }
+    .editor-photo-container::before {
+      content: '';
+      position: absolute;
+      top: 14px; left: 14px;
+      right: -14px; bottom: -14px;
+      border: 1px solid var(--color-tertiary);
+      border-radius: var(--rounded-lg);
+      z-index: 0;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .editor-photo-container:hover::before {
+      transform: translate(4px, 4px);
+    }
+
+    .editor-photo {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: auto; /* Uses natural image height to prevent clipping */
+      display: block;
+      border-radius: var(--rounded-lg);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .editor-photo-container:hover .editor-photo {
+      transform: scale(1.015);
+    }
+
+    .editor-content {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-sm);
+    }
+
+    .editor-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--color-primary-40);
+      margin-bottom: 4px;
+    }
+    .editor-eyebrow::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--color-tertiary);
+    }
+
+    .editor-bio { color: var(--color-primary-70); }
+
+    /* ─── Samples Section ────────────────────────────────────────── */
+    .samples-section { margin-bottom: var(--spacing-lg); }
+
+    .samples-header {
+      margin-bottom: var(--spacing-md);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+    }
+    .samples-header::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--color-tertiary);
+    }
+
+    .samples-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--spacing-md);
+    }
+
+    /* ─── Cards ──────────────────────────────────────────────────── */
+    .card {
+      background-color: var(--color-surface);
+      color: var(--color-on-surface);
+      border: 1px solid var(--color-tertiary);
+      border-radius: var(--rounded-xl);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--color-primary-40);
+    }
+
+    .card-image-wrapper {
+      width: 100%;
+      height: 240px;
+      overflow: hidden;
+      border-radius: var(--rounded-md);
+      margin-bottom: var(--spacing-sm);
+    }
+    .card-image {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card:hover .card-image { transform: scale(1.04); }
+
+    .chip {
+      background-color: var(--color-neutral);
+      color: var(--color-on-surface);
+      border-radius: var(--rounded-full);
+      padding: 6px 12px;
+      display: inline-block;
+      align-self: flex-start;
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .card-title { margin-bottom: var(--spacing-xs); }
+    .card-desc  { color: var(--color-primary-70); margin-bottom: var(--spacing-md); flex-grow: 1; }
+
+    /* ─── Buttons ────────────────────────────────────────────────── */
+    .btn-primary {
+      background-color: var(--color-primary);
+      color: var(--color-secondary);
+      border: none;
+      border-radius: var(--rounded-md);
+      padding: 14px 32px;
+      height: 55px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.2s ease, letter-spacing 0.2s ease;
+    }
+    .btn-primary:hover {
+      background-color: var(--color-primary-90);
+      letter-spacing: 0.12em;
+    }
+
+    .btn-tertiary {
+      background-color: transparent;
+      color: var(--color-primary);
+      border: none;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: gap 0.2s ease, opacity 0.2s ease;
+    }
+    .btn-tertiary:hover { gap: 10px; opacity: 0.7; }
+
+    /* ─── Footer ─────────────────────────────────────────────────── */
+    .footer {
+      border-top: 1px solid var(--color-tertiary);
+      padding: var(--spacing-md) 0;
+    }
+    .footer-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-brand, .footer-tagline { color: var(--color-primary-40); }
+
+    /* ─── Responsive ─────────────────────────────────────────────── */
+    @media (max-width: 992px) {
+      .hero { flex-direction: column; min-height: auto; }
+      .hero-image-container { position: relative; width: 100%; height: 380px; }
+      .hero-image-container::before { display: none; }
+      .hero-card { margin: var(--spacing-md) auto; max-width: calc(100% - (var(--spacing-md) * 2)); padding: var(--spacing-md); }
+      
+      .editor-grid { grid-template-columns: 1fr; gap: var(--spacing-md); }
+      
+      /* Restricts the width of the portrait container on mobile so it centers beautifully */
+      .editor-photo-container {
+        max-width: 340px;
+        margin: 0 auto var(--spacing-sm) auto;
+      }
+      .editor-photo {
+        height: auto; /* Explicitly overrides any fixed sizes to scale naturally */
+      }
+      /* Reduces offset size on mobile for a tighter, cleaner framing */
+      .editor-photo-container::before {
+        top: 10px; left: 10px;
+        right: -10px; bottom: -10px;
+      }
+      
+      .samples-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .samples-grid { grid-template-columns: 1fr; }
+      .footer-container { flex-direction: column; gap: var(--spacing-xs); text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Nav -->
+  <header class="nav-bar">
+    <div class="container nav-container">
+      <a href="#" class="nav-logo label-lg">M. Villa — ARCHIVE</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#about" class="nav-link label-sm">About</a></li>
+          <li><a href="#work" class="nav-link label-sm">Work</a></li>
+          <li><a href="#contact" class="nav-link label-sm">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. Hero — Product First -->
+    <section class="hero">
+      <div class="hero-image-container">
+        <img src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&q=80&w=1200" alt="Estate Syrah No. 3" class="hero-image">
+      </div>
+      <div class="hero-card">
+        <div class="hero-eyebrow label-sm">Featured Release</div>
+        <h1 class="hero-title headline-lg">ESTATE SYRAH, NO. 3</h1>
+        <p class="hero-desc body-md">A meticulous study of cool-climate terroir, captured in a singular and unapologetic vintage.</p>
+        <a href="#work" class="btn-primary label-md">EXPLORE THE VINTAGE</a>
+      </div>
+    </section>
+
+    <!-- 3. About the Editor -->
+    <section id="about" class="editor-section container">
+      <div class="editor-grid">
+        <div class="editor-photo-container reveal">
+          <img src="beauty.jpg" alt="M. Villa" class="editor-photo">
+        </div>
+        <div class="editor-content reveal reveal-delay-2">
+          <div class="editor-eyebrow label-sm">The Editor</div>
+          <h2 class="headline-sm">Curating stories from soil to glass.</h2>
+          <p class="editor-bio body-md">
+            I am Medz Villa, an independent editor and sensory researcher. Over the last decade, I have collaborated with small-batch vintners and heritage growers to document the changing landscapes of food and viticulture. This space serves as an evolving archive of those findings—focusing on raw craftsmanship and the stories behind the table.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Sample Products -->
+    <section id="work" class="samples-section container">
+      <div class="samples-header reveal">
+        <h2 class="headline-md">CURATED WORKS</h2>
+      </div>
+      <div class="samples-grid">
+        
+        <!-- Product Card 1 -->
+        <article class="card reveal reveal-delay-1">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1569919650476-f543185550ba?auto=format&fit=crop&q=80&w=600" alt="Amber Ridge Chardonnay" class="card-image">
+          </div>
+          <span class="chip label-sm">Wine Release</span>
+          <h3 class="card-title headline-sm">Amber Chardonnay</h3>
+          <p class="card-desc body-sm">An unfiltered, skin-contact white offering stone fruit depth and dry mineral complexity.</p>
+          <a href="#" class="btn-tertiary label-md">View →</a>
+        </article>
+
+        <!-- Product Card 2 -->
+        <article class="card reveal reveal-delay-2">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&q=80&w=600" alt="Cold-Pressed Coratina" class="card-image">
+          </div>
+          <span class="chip label-sm">Pantry</span>
+          <h3 class="card-title headline-sm">Early Coratina</h3>
+          <p class="card-desc body-sm">Monocultivar organic extra virgin olive oil, harvested early for vibrant herbaceous notes.</p>
+          <a href="#" class="btn-tertiary label-md">View →</a>
+        </article>
+
+        <!-- Product Card 3 -->
+        <article class="card reveal reveal-delay-3">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&q=80&w=600" alt="The Feast of Liguria" class="card-image">
+          </div>
+          <span class="chip label-sm">Publication</span>
+          <h3 class="card-title headline-sm">Feast of Liguria</h3>
+          <p class="card-desc body-sm">An archival culinary journal examining coastal Italian foodways and ancient preservation.</p>
+          <a href="#" class="btn-tertiary label-md">View →</a>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- 5. Footer -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-brand caption">M. Villa — ARCHIVE © 2026</div>
+      <div class="footer-tagline caption">DOCUMENTING THE ART OF TERROIR</div>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal via Intersection Observer
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
